@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Siddhartha Bhaumik: data engineering portfolio featuring Schema Compass and lakefreight.">
+<title>Siddhartha Bhaumik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single reading column; each project is a "spec sheet" band with its own signal colour. */
+:root {
+  --bg: #eef1f3;
+  --surface: #ffffff;
+  --fg: #142029;
+  --muted: #56636e;
+  --line: #d3dae0;
+  --compass: #0f7a72;      /* Schema Compass: bearing teal */
+  --compass-soft: #dcefec;
+  --freight: #c2560f;      /* lakefreight: container orange */
+  --freight-soft: #f8e6d8;
+  --term-bg: #17222b;
+  --term-fg: #d8e1e8;
+  --term-dim: #8a9aa7;
+  --z-restricted: #b42c3a;
+  --z-pii: #a9690a;
+  --z-internal: #2f7a3c;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161c; --surface: #16212a; --fg: #e3eaef; --muted: #98a7b3; --line: #273540;
+    --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416;
+    --term-bg: #0a1015; --term-fg: #d8e1e8; --term-dim: #7d8e9b;
+    --z-restricted: #f0707c; --z-pii: #e3a84a; --z-internal: #6cc47b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161c; --surface: #16212a; --fg: #e3eaef; --muted: #98a7b3; --line: #273540;
+  --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416;
+  --term-bg: #0a1015; --term-fg: #d8e1e8; --term-dim: #7d8e9b;
+  --z-restricted: #f0707c; --z-pii: #e3a84a; --z-internal: #6cc47b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0;
+  background: var(--bg); color: var(--fg);
+  font: 16px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--compass); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1; }
+p { margin: 0; }
+code, .mono { font-family: var(--mono); font-size: .88em; }
+.label { font: 500 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Header ---------- */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.top .handle { font: 500 .9rem var(--mono); }
+.top nav { display: flex; gap: 1.25rem; font-size: .92rem; flex-wrap: wrap; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--fg); }
+
+.intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; padding-block: 4.5rem 3.5rem; align-items: end; }
+.intro h1 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); font-weight: 800; letter-spacing: -.03em; }
+.intro h1 span { display: block; color: var(--muted); font-weight: 500; font-size: .42em; letter-spacing: -.01em; margin-top: .9rem; line-height: 1.3; }
+.intro .lede { font-size: 1.12rem; max-width: 34ch; }
+.intro .lede strong { font-weight: 600; }
+.facts { display: grid; gap: .9rem; margin-top: 1.5rem; }
+.fact { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; font-size: .95rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+.fact .label { padding-top: .3rem; }
+
+/* ---------- Project bands ---------- */
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-top: 2.5rem; overflow: hidden; }
+.project-head { padding: 2.25rem 2.25rem 1.75rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; border-top: 6px solid var(--sig); }
+.project.compass { --sig: var(--compass); --sig-soft: var(--compass-soft); }
+.project.freight { --sig: var(--freight); --sig-soft: var(--freight-soft); }
+.project-head .label { color: var(--sig); }
+.project-head h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -.02em; margin-top: .6rem; }
+.project-head .tagline { font-size: 1.15rem; margin-top: .9rem; max-width: 52ch; }
+.repo-links { display: flex; flex-direction: column; gap: .5rem; align-items: flex-end; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1rem; border-radius: 8px; font: 500 .9rem var(--body); text-decoration: none; white-space: nowrap; border: 1px solid var(--line); background: var(--bg); }
+.btn.primary { background: var(--sig); border-color: var(--sig); color: var(--surface); }
+.btn:hover { filter: brightness(1.06); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.meta-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.chip { font: 500 .75rem/1 var(--mono); padding: .4rem .6rem; border-radius: 999px; background: var(--sig-soft); color: var(--fg); }
+
+.project-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--line); }
+.project-body > div { padding: 2rem 2.25rem; min-width: 0; }
+.project-body > div + div { border-left: 1px solid var(--line); }
+.project-body h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem; }
+.prose { display: grid; gap: .9rem; color: var(--fg); max-width: 62ch; }
+.prose .muted { color: var(--muted); }
+ul.points { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+ul.points li { padding-left: 1.1rem; position: relative; }
+ul.points li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--sig); border-radius: 1px; }
+ul.points b { font-weight: 600; }
+
+/* Schema Compass: match card */
+.match { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); }
+.match-q { display: flex; align-items: center; gap: .6rem; padding: .85rem 1rem; font: .85rem var(--mono); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.match-q .arrow { color: var(--muted); }
+.cand { display: grid; grid-template-columns: minmax(0, 1fr) 3.2rem; gap: .25rem 1rem; padding: .8rem 1rem; border-bottom: 1px solid var(--line); align-items: center; }
+.cand:last-child { border-bottom: 0; }
+.cand .name { font: 500 .88rem var(--mono); overflow-wrap: anywhere; }
+.cand .why { grid-column: 1 / -1; font-size: .82rem; color: var(--muted); }
+.cand .score { font: 600 1rem var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+.cand.pick { background: var(--surface); }
+.cand.pick .score { color: var(--compass); }
+.cand.reject .name { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+.note-sm { font-size: .78rem; color: var(--muted); margin-top: .6rem; }
+
+/* Benchmark bars */
+.bench { margin-top: 1.75rem; }
+.bench-legend { display: flex; gap: 1rem; font-size: .8rem; color: var(--muted); margin: .75rem 0 1rem; flex-wrap: wrap; }
+.bench-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
+.bench-row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: .35rem 1rem; align-items: center; padding-block: .55rem; border-top: 1px solid var(--line); }
+.bench-row .what { font-size: .85rem; line-height: 1.3; }
+.bars { display: grid; gap: 4px; }
+.bar { position: relative; height: 16px; background: transparent; }
+.bar span { display: block; height: 100%; border-radius: 0 3px 3px 0; }
+.bar em { position: absolute; top: 50%; transform: translateY(-50%); font: 500 .74rem var(--mono); font-style: normal; font-variant-numeric: tabular-nums; padding-left: .4rem; }
+.bar.top1 span { background: var(--compass); }
+.bar.top5 span { background: var(--compass); opacity: .35; }
+.bench-row.baseline .what { color: var(--muted); font-style: italic; }
+.axis { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 1rem; }
+.axis div:last-child { display: flex; justify-content: space-between; font: .7rem var(--mono); color: var(--muted); border-top: 1px solid var(--line); padding-top: .3rem; }
+
+/* lakefreight */
+.pipeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.pipeline li { padding: 1.4rem 1.25rem 1.6rem; border-right: 1px solid var(--line); min-width: 0; }
+.pipeline li:last-child { border-right: 0; }
+.pipeline .n { font: 500 .75rem var(--mono); color: var(--freight); }
+.pipeline b { display: block; font: 700 1.05rem var(--display); margin: .35rem 0 .4rem; }
+.pipeline p { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+
+.term { background: var(--term-bg); color: var(--term-fg); border-radius: 10px; font: .8rem/1.65 var(--mono); padding: 1rem 1.1rem; overflow-x: auto; white-space: pre; }
+.term .dim { color: var(--term-dim); }
+.term .r { color: #ff8a95; } .term .p { color: #f2c46d; } .term .i { color: #86d993; }
+.zones { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+.zone { font: 500 .72rem/1 var(--mono); letter-spacing: .06em; padding: .45rem .6rem; border-radius: 4px; border: 1.5px solid currentColor; }
+.zone.r { color: var(--z-restricted); } .zone.p { color: var(--z-pii); } .zone.i { color: var(--z-internal); }
+
+.proof { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.proof th { text-align: left; font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 0 .5rem; }
+.proof td { padding: .7rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+.proof td:first-child { padding-right: 1rem; width: 52%; }
+.proof td:last-child { color: var(--muted); }
+.proof .ok { color: var(--z-internal); font-weight: 600; }
+
+.stack { padding: 1.25rem 2.25rem 2rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem .5rem; align-items: center; }
+.stack .label { margin-right: .5rem; }
+.stack .chip { background: transparent; border: 1px solid var(--line); }
+
+footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 860px) {
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 3rem 2rem; }
+  .project-body { grid-template-columns: minmax(0, 1fr); }
+  .project-body > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .pipeline { grid-template-columns: minmax(0, 1fr); }
+  .pipeline li { border-right: 0; border-bottom: 1px solid var(--line); padding: 1rem 1.5rem; }
+  .pipeline li:last-child { border-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .project-head { grid-template-columns: minmax(0, 1fr); padding: 1.75rem 1.25rem 1.5rem; }
+  .repo-links { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  .project-body > div { padding: 1.5rem 1.25rem; }
+  .stack { padding: 1.25rem; }
+  .bench-row, .axis { grid-template-columns: minmax(0, 1fr); }
+  .axis div:first-child { display: none; }
+  .fact { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bar span { animation: grow .9s cubic-bezier(.2,.7,.2,1) both; transform-origin: left; }
+  @keyframes grow { from { transform: scaleX(.02); } to { transform: scaleX(1); } }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span class="handle">sidbhaumik</span>
+    <nav aria-label="Sections">
+      <a href="#schema-compass">Schema Compass</a>
+      <a href="#lakefreight">lakefreight</a>
+      <a href="https://github.com/sidbhaumik">GitHub</a>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <h1>Siddhartha Bhaumik<span>Senior data engineering leader. 17+ years building enterprise data platforms in financial services.</span></h1>
+    <div>
+      <p class="lede">I build tools for the hardest part of a warehouse migration: <strong>knowing where each field comes from</strong>, and <strong>proving every row arrived intact</strong>.</p>
+      <div class="facts">
+        <div class="fact"><span class="label">Platforms</span><span>Snowflake, Databricks, AWS</span></div>
+        <div class="fact"><span class="label">Focus</span><span>Migrations, lakehouse formats, data trust</span></div>
+        <div class="fact"><span class="label">Elsewhere</span><span><a href="https://github.com/sidbhaumik">github.com/sidbhaumik</a> · <a href="https://sidbhaumik.github.io/sidb_datascience_projects.github.io/">data science projects</a></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Schema Compass ================= -->
+  <article class="project compass" id="schema-compass">
+    <div class="project-head">
+      <div>
+        <span class="label">Project · Source-to-target mapping</span>
+        <h2>Schema Compass</h2>
+        <p class="tagline">Finds the right source table and column for every field of a target data product, with a confidence score, a plain-language recommendation, and the evidence behind it.</p>
+        <div class="meta-row">
+          <span class="chip">Python</span><span class="chip">RAG</span><span class="chip">Claude review</span><span class="chip">Snowflake ↔ Databricks</span><span class="chip">Docker</span><span class="chip">MIT</span>
+        </div>
+      </div>
+      <div class="repo-links">
+        <a class="btn primary" href="https://github.com/sidbhaumik/schema-compass-ai"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View repository</a>
+        <a class="btn" href="https://github.com/sidbhaumik/schema-compass-ai/tree/main/benchmarks">Benchmark</a>
+      </div>
+    </div>
+
+    <div class="project-body">
+      <div>
+        <h3>The problem</h3>
+        <div class="prose">
+          <p>In a migration, analysts spend days hunting through the source system for the column that feeds each target field. Names rarely line up (<code>CRT_DT</code> vs <code>signup_date</code>), and the real answer often sits in an old mapping spreadsheet or a Slack thread.</p>
+          <p>Schema Compass reads the target's definition, searches source metadata by meaning and by keyword, checks the team's documents, and ranks the likely sources: how sure it is, why, and what to verify first.</p>
+        </div>
+        <ul class="points" style="margin-top:1.4rem">
+          <li><b>Explainable.</b> Every answer carries a score, its reasons, and checks to make before use.</li>
+          <li><b>Uses team knowledge.</b> Earlier S2T sheets, Slack exports, notes and a glossary confirm or warn against candidates.</li>
+          <li><b>Learns from reviewers.</b> Approved mappings rank first next time; rejected ones are suppressed.</li>
+          <li><b>Metadata only.</b> It never reads data rows.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>A search from the sample project</h3>
+        <div class="match" role="figure" aria-label="Example ranking for product_catalog.product_name">
+          <div class="match-q"><span class="label">Target</span> product_catalog.product_name</div>
+          <div class="cand pick">
+            <span class="name">ITEM_DESC</span><span class="score">pick</span>
+            <span class="why">Recommended source for the product's display name.</span>
+          </div>
+          <div class="cand reject">
+            <span class="name">ITEM_LONG_DESC</span><span class="score">warn</span>
+            <span class="why">A Slack thread says this holds marketing copy.</span>
+          </div>
+          <div class="cand reject">
+            <span class="name">SKU_ID</span><span class="score">skip</span>
+            <span class="why">An identifier, not a name.</span>
+          </div>
+        </div>
+        <p class="note-sm">From the bundled Retail acquisition sample.</p>
+
+        <div class="bench">
+          <h3 style="margin-bottom:.25rem">Accuracy on an independent benchmark</h3>
+          <p class="note-sm" style="margin-top:0">Synthea patient data mapped onto 16 OMOP tables by outside experts; held-out tables only.</p>
+          <div class="bench-legend"><span><i style="background:var(--compass)"></i>Right column ranked first</span><span><i style="background:var(--compass);opacity:.35"></i>In the top 5</span></div>
+          <div class="bench-row">
+            <span class="what">Names and types only</span>
+            <div class="bars"><div class="bar top1"><span style="width:31%"></span><em style="left:31%">31%</em></div><div class="bar top5"><span style="width:62%"></span><em style="left:62%">62%</em></div></div>
+          </div>
+          <div class="bench-row">
+            <span class="what">+ 10-line glossary</span>
+            <div class="bars"><div class="bar top1"><span style="width:60%"></span><em style="left:60%">60%</em></div><div class="bar top5"><span style="width:65%"></span><em style="left:65%">65%</em></div></div>
+          </div>
+          <div class="bench-row">
+            <span class="what">+ glossary and embeddings</span>
+            <div class="bars"><div class="bar top1"><span style="width:73%"></span><em style="left:73%">73%</em></div><div class="bar top5"><span style="width:85%"></span><em style="left:85%">85%</em></div></div>
+          </div>
+          <div class="bench-row baseline">
+            <span class="what">Searching by name alone</span>
+            <div class="bars"><div class="bar top1"><span style="width:2%"></span><em style="left:2%">2%</em></div><div class="bar top5"><span style="width:2%"></span><em style="left:2%">2%</em></div></div>
+          </div>
+          <div class="axis"><div></div><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <span class="label">Built with</span>
+      <span class="chip">Python 3.11+</span><span class="chip">Hybrid semantic + keyword search</span><span class="chip">Anthropic Claude</span><span class="chip">JavaScript web app</span><span class="chip">Docker (amd64 + arm64)</span>
+    </div>
+  </article>
+
+  <!-- ================= lakefreight ================= -->
+  <article class="project freight" id="lakefreight">
+    <div class="project-head">
+      <div>
+        <span class="label">Project · Warehouse to lakehouse</span>
+        <h2>lakefreight</h2>
+        <p class="tagline">Moves Snowflake tables into open lakehouse files on S3, and proves that every row and value arrived intact.</p>
+        <div class="meta-row">
+          <span class="chip">Python</span><span class="chip">PyPI</span><span class="chip">Terraform</span><span class="chip">Step Functions</span><span class="chip">Delta Lake</span><span class="chip">Iceberg</span><span class="chip">MIT</span>
+        </div>
+      </div>
+      <div class="repo-links">
+        <a class="btn primary" href="https://github.com/sidbhaumik/lakefreight"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View repository</a>
+        <a class="btn" href="https://pypi.org/project/lakefreight/">PyPI package</a>
+        <a class="btn" href="https://github.com/sidbhaumik/lakefreight/blob/main/docs/write-up.md">Write-up</a>
+      </div>
+    </div>
+
+    <ol class="pipeline" aria-label="Pipeline stages">
+      <li><span class="n">01</span><b>Discover</b><p>Reads table sizes, clustering keys and Snowflake's sensitivity classification. Unclassified columns count as sensitive.</p></li>
+      <li><span class="n">02</span><b>Plan</b><p>One <code>COPY INTO</code> per table or chunk, routed to a zone with its own bucket, KMS key and role.</p></li>
+      <li><span class="n">03</span><b>Unload &amp; reconcile</b><p>Snowflake writes Parquet. A chunk gets a manifest only if counts and value fingerprints match.</p></li>
+      <li><span class="n">04</span><b>Register</b><p>Writes Delta Lake or Iceberg metadata over the files without copying them.</p></li>
+      <li><span class="n">05</span><b>Catch up</b><p>Delta passes extract changed rows as verified change sets until cut-over.</p></li>
+    </ol>
+
+    <div class="project-body">
+      <div>
+        <h3>Row counts are not proof</h3>
+        <div class="prose">
+          <p>With thousands of tables, the questions that matter are: did every row arrive, are the values unchanged, did personal data stay where it belongs, and can any engine read the result?</p>
+          <p class="muted">Each stage ran against a real Snowflake account, a real AWS account and a Databricks workspace. Live testing caught bugs that offline tests missed, including a role leak between sensitivity zones and Snowflake's Parquet writer silently shifting pre-1970 timestamps.</p>
+        </div>
+        <div class="term" style="margin-top:1.4rem" role="figure" aria-label="lakefreight plan output"><span class="dim">$ lakefreight plan --metadata examples/metadata_sample.csv --out generated</span>
+5 tables -&gt; 17 work items in generated/
+  status: NEEDS_PROFILE 1, READY 16
+  ready by zone: <span class="i">INTERNAL 1</span>, <span class="p">PII 2</span>, <span class="r">RESTRICTED 13</span>
+  note: TRAVEL.LEGACY.MISC_NOTES: table PII/RESTRICTED
+        flag missing; treated as sensitive</div>
+        <div class="zones" aria-label="Sensitivity zones"><span class="zone r">RESTRICTED</span><span class="zone p">PII</span><span class="zone i">INTERNAL</span></div>
+        <p class="note-sm">Sensitivity fails closed: only an explicit "not sensitive" reaches the INTERNAL zone, and isolation is enforced by Snowflake and IAM privileges.</p>
+      </div>
+      <div>
+        <h3>Proven on live services</h3>
+        <table class="proof">
+          <thead><tr><th>Test</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Full AWS pipeline: 102 Terraform resources, Step Functions and Lambda</td><td><span class="ok">18 / 18</span> work items reconciled, one KMS key per zone</td></tr>
+            <tr><td>Values across 17 column types</td><td>One changed email, two swapped names, and a bad unload with the right row count were all caught</td></tr>
+            <tr><td>2M-row table extracted while another session kept writing</td><td>Pinned to one snapshot, <span class="ok">every chunk</span> reconciled exactly</td></tr>
+            <tr><td>1M-row table caught up with three delta passes</td><td><span class="ok">1,000,285</span> rows matched Snowflake, none differing</td></tr>
+            <tr><td>10M-row table with no date column</td><td>Every row in exactly one chunk; every chunk query pruned</td></tr>
+            <tr><td>Delta tables read in Databricks SQL</td><td>Identical counts and values; a 3-month filter read <span class="ok">3 of 12</span> files</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <span class="label">Built with</span>
+      <span class="chip">Python</span><span class="chip">Snowflake</span><span class="chip">S3 · KMS · IAM</span><span class="chip">Lambda · Step Functions</span><span class="chip">Terraform / OpenTofu</span><span class="chip">delta-rs</span><span class="chip">pyiceberg</span><span class="chip">DuckDB</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span>
+    </div>
+  </article>
+
+  <footer>
+    <span>Siddhartha Bhaumik · Riverwoods, IL</span>
+    <a href="https://github.com/sidbhaumik">github.com/sidbhaumik</a>
+  </footer>
+</div>
+</body>
+</html>
