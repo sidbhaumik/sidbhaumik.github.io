@@ -20,6 +20,8 @@
   --compass-soft: #dcefec;
   --freight: #c2560f;      /* lakefreight: container orange */
   --freight-soft: #f8e6d8;
+  --parity: #3350b0;       /* Parity: ledger blue */
+  --parity-soft: #e1e7f7;
   --term-bg: #17222b;
   --term-fg: #d8e1e8;
   --term-dim: #8a9aa7;
@@ -33,7 +35,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f161c; --surface: #16212a; --fg: #e3eaef; --muted: #98a7b3; --line: #273540;
-    --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416;
+    --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546;
     --term-bg: #0a1015; --term-fg: #d8e1e8; --term-dim: #7d8e9b;
     --z-restricted: #f0707c; --z-pii: #e3a84a; --z-internal: #6cc47b;
     color-scheme: dark;
@@ -41,7 +43,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #0f161c; --surface: #16212a; --fg: #e3eaef; --muted: #98a7b3; --line: #273540;
-  --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416;
+  --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546;
   --term-bg: #0a1015; --term-fg: #d8e1e8; --term-dim: #7d8e9b;
   --z-restricted: #f0707c; --z-pii: #e3a84a; --z-internal: #6cc47b;
   color-scheme: dark;
@@ -85,6 +87,7 @@ code, .mono { font-family: var(--mono); font-size: .88em; }
 .project-head { padding: 2.25rem 2.25rem 1.75rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; border-top: 6px solid var(--sig); }
 .project.compass { --sig: var(--compass); --sig-soft: var(--compass-soft); }
 .project.freight { --sig: var(--freight); --sig-soft: var(--freight-soft); }
+.project.parity { --sig: var(--parity); --sig-soft: var(--parity-soft); }
 .project-head .label { color: var(--sig); }
 .project-head h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -.02em; margin-top: .6rem; }
 .project-head .tagline { font-size: 1.15rem; margin-top: .9rem; max-width: 52ch; }
@@ -141,7 +144,7 @@ ul.points b { font-weight: 600; }
 .pipeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
 .pipeline li { padding: 1.4rem 1.25rem 1.6rem; border-right: 1px solid var(--line); min-width: 0; }
 .pipeline li:last-child { border-right: 0; }
-.pipeline .n { font: 500 .75rem var(--mono); color: var(--freight); }
+.pipeline .n { font: 500 .75rem var(--mono); color: var(--sig); }
 .pipeline b { display: block; font: 700 1.05rem var(--display); margin: .35rem 0 .4rem; }
 .pipeline p { font-size: .85rem; color: var(--muted); line-height: 1.5; }
 
@@ -196,6 +199,7 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
     <nav aria-label="Sections">
       <a href="#schema-compass">Schema Compass</a>
       <a href="#lakefreight">lakefreight</a>
+      <a href="#parity">Parity</a>
       <a href="https://github.com/sidbhaumik">GitHub</a>
     </nav>
   </header>
@@ -203,7 +207,7 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
   <section class="intro">
     <h1>Siddhartha Bhaumik<span>Senior data engineering leader. 17+ years building enterprise data platforms in financial services.</span></h1>
     <div>
-      <p class="lede">I build tools for the hardest part of a warehouse migration: <strong>knowing where each field comes from</strong>, and <strong>proving every row arrived intact</strong>.</p>
+      <p class="lede">I build tools for the hardest parts of a data migration: <strong>knowing where each field comes from</strong>, <strong>proving every row arrived intact</strong>, and <strong>proving rewritten code returns the same rows</strong>.</p>
       <div class="facts">
         <div class="fact"><span class="label">Platforms</span><span>Snowflake, Databricks, AWS</span></div>
         <div class="fact"><span class="label">Focus</span><span>Migrations, lakehouse formats, data trust</span></div>
@@ -354,6 +358,75 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
     <div class="stack">
       <span class="label">Built with</span>
       <span class="chip">Python</span><span class="chip">Snowflake</span><span class="chip">S3 · KMS · IAM</span><span class="chip">Lambda · Step Functions</span><span class="chip">Terraform / OpenTofu</span><span class="chip">delta-rs</span><span class="chip">pyiceberg</span><span class="chip">DuckDB</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span>
+    </div>
+  </article>
+
+  <!-- ================= Parity ================= -->
+  <article class="project parity" id="parity">
+    <div class="project-head">
+      <div>
+        <span class="label">Project · AI agent · Legacy SQL to dbt</span>
+        <h2>Parity</h2>
+        <p class="tagline">An agent that migrates legacy SQL Server stored procedures to dbt, and proves each migration by running both on the same seed data and diffing the outputs row by row.</p>
+        <div class="meta-row">
+          <span class="chip">Python</span><span class="chip">Claude Agent SDK</span><span class="chip">T-SQL → dbt</span><span class="chip">sqlglot</span><span class="chip">DuckDB</span><span class="chip">Databricks</span><span class="chip">MIT</span>
+        </div>
+      </div>
+      <div class="repo-links">
+        <a class="btn primary" href="https://github.com/sidbhaumik/parity-migration-agent"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View repository</a>
+        <a class="btn" href="https://github.com/sidbhaumik/parity-migration-agent/blob/main/docs/EVAL_LOG.md">Eval log</a>
+        <a class="btn" href="https://github.com/sidbhaumik/parity-migration-agent/blob/main/docs/THREAT_MODEL.md">Threat model</a>
+      </div>
+    </div>
+
+    <ol class="pipeline" aria-label="Migration stages">
+      <li><span class="n">01</span><b>Analyze</b><p>Parses the T-SQL with sqlglot, traces lineage and flags cursors, MERGE, dynamic SQL. No model call.</p></li>
+      <li><span class="n">02</span><b>Migrate</b><p>A Claude agent writes dbt models. Harder procedures start at higher effort.</p></li>
+      <li><span class="n">03</span><b>Run both</b><p>The legacy procedure on SQL Server and the dbt models on DuckDB, over 19 seed sets.</p></li>
+      <li><span class="n">04</span><b>Diff</b><p>Row by row, with explicit rules. A mismatch goes back to the agent with the diff.</p></li>
+      <li><span class="n">05</span><b>Status</b><p>Plain code sets VERIFIED, MISMATCH or NEEDS_HUMAN. The agent has no tool that can.</p></li>
+    </ol>
+
+    <div class="project-body">
+      <div>
+        <h3>Translation is fast. Reconciliation is the work.</h3>
+        <div class="prose">
+          <p>An LLM can draft a SQL translation in seconds. The hard part of a migration is proving the new code returns the same rows as the old code, edge cases included. Parity makes the model show its work.</p>
+        </div>
+        <ul class="points" style="margin-top:1.4rem">
+          <li><b>Deterministic first, LLM second.</b> Parsing, lineage, transpilation, execution and diffing are plain code. The model plans, rewrites what sqlglot can't, and repairs mismatches.</li>
+          <li><b>Seed sets that hunt for dialect gaps.</b> NULLs, duplicates, empty tables, boundary dates, half-cent rounding, Unicode and trailing spaces. Every failed attempt in the evals had passed the typical data.</li>
+          <li><b>Legacy code is untrusted input.</b> One fixture hides a prompt injection asking the agent to mark itself verified. It can't work: no tool takes a status.</li>
+          <li><b>Portable.</b> Finished runs re-verify on Databricks with no model call: 6 of 6 portable procedures VERIFIED.</li>
+        </ul>
+        <div class="zones" aria-label="Possible statuses" style="margin-top:1.4rem"><span class="zone i">VERIFIED</span><span class="zone r">MISMATCH</span><span class="zone p">NEEDS_HUMAN</span></div>
+      </div>
+      <div>
+        <h3>A real run, abridged</h3>
+        <div class="term" role="figure" aria-label="Parity run trace"><span class="dim">$ parity migrate fixtures/legacy --only 01 --only 07</span>
+01  attempt 1   seed set <span class="p">unicode</span>: <span class="r">MISMATCH</span>
+    <span class="dim">SQL Server upper-cases ß to ß, DuckDB to ẞ</span>
+01  attempt 2   build failed <span class="dim">(deprecated lambda)</span>
+01  attempt 3   19/19 seed sets   <span class="i">VERIFIED</span>
+07  cursor loop → set-based model
+07  attempt 1   19/19 seed sets   <span class="i">VERIFIED</span>
+<span class="dim">total cost $0.37</span></div>
+
+        <table class="proof" style="margin-top:1.5rem">
+          <thead><tr><th>Eval</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>8 fixture procedures, 3 logged runs</td><td><span class="ok">7 / 7</span> in scope verified each run, about $1.15 a run</td></tr>
+            <tr><td>False VERIFIED, re-checked on 27 fresh seed sets</td><td><span class="ok">0</span> in every run</td></tr>
+            <tr><td>Failures first caught by an edge-case seed set</td><td><span class="ok">2 / 2</span> in every run</td></tr>
+            <tr><td>7 real ETL procedures from Microsoft's WideWorldImporters</td><td>4 / 7 verified, 0 false VERIFIED. The 3 fact loads were flagged for an untied <code>TOP (1)</code>; with the tie rule declared, <span class="ok">7 / 7</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <span class="label">Built with</span>
+      <span class="chip">Claude Agent SDK</span><span class="chip">sqlglot</span><span class="chip">dbt</span><span class="chip">DuckDB</span><span class="chip">SQL Server 2022</span><span class="chip">dbt-databricks</span><span class="chip">uv</span><span class="chip">pytest (416 tests)</span><span class="chip">GitHub Actions</span>
     </div>
   </article>
 
