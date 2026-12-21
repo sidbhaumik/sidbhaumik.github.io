@@ -22,6 +22,8 @@
   --freight-soft: #f8e6d8;
   --parity: #3350b0;       /* Parity: ledger blue */
   --parity-soft: #e1e7f7;
+  --reel: #a3337a;         /* ReelFoundry: film magenta */
+  --reel-soft: #f6e1ee;
   --term-bg: #17222b;
   --term-fg: #d8e1e8;
   --term-dim: #8a9aa7;
@@ -35,7 +37,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f161c; --surface: #16212a; --fg: #e3eaef; --muted: #98a7b3; --line: #273540;
-    --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546;
+    --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546; --reel: #e58bc4; --reel-soft: #3a1a2e;
     --term-bg: #0a1015; --term-fg: #d8e1e8; --term-dim: #7d8e9b;
     --z-restricted: #f0707c; --z-pii: #e3a84a; --z-internal: #6cc47b;
     color-scheme: dark;
@@ -43,7 +45,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #0f161c; --surface: #16212a; --fg: #e3eaef; --muted: #98a7b3; --line: #273540;
-  --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546;
+  --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546; --reel: #e58bc4; --reel-soft: #3a1a2e;
   --term-bg: #0a1015; --term-fg: #d8e1e8; --term-dim: #7d8e9b;
   --z-restricted: #f0707c; --z-pii: #e3a84a; --z-internal: #6cc47b;
   color-scheme: dark;
@@ -88,6 +90,7 @@ code, .mono { font-family: var(--mono); font-size: .88em; }
 .project.compass { --sig: var(--compass); --sig-soft: var(--compass-soft); }
 .project.freight { --sig: var(--freight); --sig-soft: var(--freight-soft); }
 .project.parity { --sig: var(--parity); --sig-soft: var(--parity-soft); }
+.project.reel { --sig: var(--reel); --sig-soft: var(--reel-soft); }
 .project-head .label { color: var(--sig); }
 .project-head h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -.02em; margin-top: .6rem; }
 .project-head .tagline { font-size: 1.15rem; margin-top: .9rem; max-width: 52ch; }
@@ -166,6 +169,20 @@ ul.points b { font-weight: 600; }
 .stack .label { margin-right: .5rem; }
 .stack .chip { background: transparent; border: 1px solid var(--line); }
 
+.other { margin-top: 4rem; }
+.other > h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
+.project.mini { margin-top: 1.25rem; border-top: 4px solid var(--sig); }
+.reel-strip { display: block; background: #111; line-height: 0; }
+.reel-strip img { width: 100%; height: auto; display: block; }
+.reel-strip:hover img { opacity: .92; }
+.mini-body { padding: 1.5rem 2.25rem 1.75rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; }
+.mini-body .label { color: var(--sig); }
+.mini-body h3 { font-size: 1.6rem; font-weight: 700; margin: .5rem 0 .6rem; }
+.mini-body p { max-width: 64ch; }
+.mini-facts { display: flex; flex-wrap: wrap; gap: 1.75rem; margin: 1.1rem 0 0; }
+.mini-facts div { display: flex; align-items: baseline; gap: .4rem; }
+.mini-facts dt { font: 700 1.35rem var(--display); color: var(--sig); font-variant-numeric: tabular-nums; }
+.mini-facts dd { margin: 0; font-size: .88rem; color: var(--muted); }
 footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
 
 @media (max-width: 860px) {
@@ -177,6 +194,7 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
   .pipeline li:last-child { border-bottom: 0; }
 }
 @media (max-width: 600px) {
+  .mini-body { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
   .project-head { grid-template-columns: minmax(0, 1fr); padding: 1.75rem 1.25rem 1.5rem; }
   .repo-links { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
   .project-body > div { padding: 1.5rem 1.25rem; }
@@ -200,6 +218,7 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
       <a href="#schema-compass">Schema Compass</a>
       <a href="#lakefreight">lakefreight</a>
       <a href="#parity">Parity</a>
+      <a href="#other-work">Other work</a>
       <a href="https://github.com/sidbhaumik">GitHub</a>
     </nav>
   </header>
@@ -429,6 +448,35 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
       <span class="chip">Claude Agent SDK</span><span class="chip">sqlglot</span><span class="chip">dbt</span><span class="chip">DuckDB</span><span class="chip">SQL Server 2022</span><span class="chip">dbt-databricks</span><span class="chip">uv</span><span class="chip">pytest (416 tests)</span><span class="chip">GitHub Actions</span>
     </div>
   </article>
+
+  <!-- ================= Other work ================= -->
+  <section class="other" id="other-work" aria-labelledby="other-h">
+    <h2 id="other-h">Other work</h2>
+    <article class="project reel mini" id="reelfoundry">
+      <a class="reel-strip" href="https://github.com/sidbhaumik/reelfoundry/releases/download/v0.4.0/bulldog-vs-cat-sample-reel.mp4" aria-label="Watch the sample reel (MP4 with sound)">
+        <img src="img/reelfoundry-contact-sheet.jpg" width="1620" height="520" loading="lazy" alt="The six shots of the sample reel: a bulldog guards the counter, gives chase, crashes into a laundry basket, and the cat ends up with the treat">
+      </a>
+      <div class="mini-body">
+        <div>
+          <span class="label">Side project · Multi-agent video</span>
+          <h3>ReelFoundry</h3>
+          <p>A multi-agent pipeline that turns a rough story brief into a finished, voiced, captioned 9:16 Instagram reel. Claude directs, judges and edits; Gemini draws and animates; FFmpeg renders. A person approves at three gates, and a rejected reel goes back only as far as the notes need.</p>
+          <dl class="mini-facts">
+            <div><dt>7</dt><dd>agents</dd></div>
+            <div><dt>3</dt><dd>approval gates</dd></div>
+            <div><dt>$3.78</dt><dd>for the 16.6 s sample reel</dd></div>
+          </dl>
+          <div class="meta-row">
+            <span class="chip">Claude Agent SDK</span><span class="chip">Gemini image + video</span><span class="chip">FFmpeg</span><span class="chip">Python</span><span class="chip">MIT</span>
+          </div>
+        </div>
+        <div class="repo-links">
+          <a class="btn primary" href="https://github.com/sidbhaumik/reelfoundry"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View repository</a>
+          <a class="btn" href="https://github.com/sidbhaumik/reelfoundry/releases/download/v0.4.0/bulldog-vs-cat-sample-reel.mp4">Watch the sample reel</a>
+        </div>
+      </div>
+    </article>
+  </section>
 
   <footer>
     <span>Siddhartha Bhaumik · Riverwoods, IL</span>
