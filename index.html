@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Siddhartha Bhaumik: data engineering portfolio featuring Schema Compass and lakefreight.">
+<meta name="description" content="Siddhartha Bhaumik: data engineering portfolio featuring Schema Compass, lakefreight, Parity and PostingTrail.">
 <title>Siddhartha Bhaumik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +22,8 @@
   --freight-soft: #f8e6d8;
   --parity: #3350b0;       /* Parity: ledger blue */
   --parity-soft: #e1e7f7;
+  --trail: #56730f;        /* PostingTrail: audit green */
+  --trail-soft: #eaf0d6;
   --reel: #a3337a;         /* ReelFoundry: film magenta */
   --reel-soft: #f6e1ee;
   --term-bg: #17222b;
@@ -37,7 +39,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0f161c; --surface: #16212a; --fg: #e3eaef; --muted: #98a7b3; --line: #273540;
-    --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546; --reel: #e58bc4; --reel-soft: #3a1a2e;
+    --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546; --trail: #b3cf5a; --trail-soft: #2a3313; --reel: #e58bc4; --reel-soft: #3a1a2e;
     --term-bg: #0a1015; --term-fg: #d8e1e8; --term-dim: #7d8e9b;
     --z-restricted: #f0707c; --z-pii: #e3a84a; --z-internal: #6cc47b;
     color-scheme: dark;
@@ -45,7 +47,7 @@
 }
 :root[data-theme="dark"] {
   --bg: #0f161c; --surface: #16212a; --fg: #e3eaef; --muted: #98a7b3; --line: #273540;
-  --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546; --reel: #e58bc4; --reel-soft: #3a1a2e;
+  --compass: #4cc2b6; --compass-soft: #133430; --freight: #f08a45; --freight-soft: #3a2416; --parity: #8ea6f2; --parity-soft: #1b2546; --trail: #b3cf5a; --trail-soft: #2a3313; --reel: #e58bc4; --reel-soft: #3a1a2e;
   --term-bg: #0a1015; --term-fg: #d8e1e8; --term-dim: #7d8e9b;
   --z-restricted: #f0707c; --z-pii: #e3a84a; --z-internal: #6cc47b;
   color-scheme: dark;
@@ -90,6 +92,7 @@ code, .mono { font-family: var(--mono); font-size: .88em; }
 .project.compass { --sig: var(--compass); --sig-soft: var(--compass-soft); }
 .project.freight { --sig: var(--freight); --sig-soft: var(--freight-soft); }
 .project.parity { --sig: var(--parity); --sig-soft: var(--parity-soft); }
+.project.trail { --sig: var(--trail); --sig-soft: var(--trail-soft); }
 .project.reel { --sig: var(--reel); --sig-soft: var(--reel-soft); }
 .project-head .label { color: var(--sig); }
 .project-head h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: -.02em; margin-top: .6rem; }
@@ -165,6 +168,10 @@ ul.points b { font-weight: 600; }
 .proof td:last-child { color: var(--muted); }
 .proof .ok { color: var(--z-internal); font-weight: 600; }
 
+.shot { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; line-height: 0; }
+.shot img { width: 100%; height: auto; display: block; }
+.shot:hover img { opacity: .92; }
+
 .stack { padding: 1.25rem 2.25rem 2rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem .5rem; align-items: center; }
 .stack .label { margin-right: .5rem; }
 .stack .chip { background: transparent; border: 1px solid var(--line); }
@@ -228,6 +235,7 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
       <a href="#schema-compass">Schema Compass</a>
       <a href="#lakefreight">lakefreight</a>
       <a href="#parity">Parity</a>
+      <a href="#postingtrail">PostingTrail</a>
       <a href="#other-work">Other work</a>
       <a href="https://github.com/sidbhaumik">GitHub</a>
     </nav>
@@ -456,6 +464,67 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
     <div class="stack">
       <span class="label">Built with</span>
       <span class="chip">Claude Agent SDK</span><span class="chip">sqlglot</span><span class="chip">dbt</span><span class="chip">DuckDB</span><span class="chip">SQL Server 2022</span><span class="chip">dbt-databricks</span><span class="chip">uv</span><span class="chip">pytest (416 tests)</span><span class="chip">GitHub Actions</span>
+    </div>
+  </article>
+
+  <!-- ================= PostingTrail ================= -->
+  <article class="project trail" id="postingtrail">
+    <div class="project-head">
+      <div>
+        <span class="label">Project · Card payment investigations</span>
+        <h2>PostingTrail</h2>
+        <p class="tagline">Helps an analyst explain why a card payment didn't match, from the first record to an independent review, and shows what was known at each point.</p>
+        <div class="meta-row">
+          <span class="chip">Python</span><span class="chip">Databricks</span><span class="chip">Delta Lake</span><span class="chip">Auto Loader</span><span class="chip">AI agent</span><span class="chip">Synthetic data</span><span class="chip">MIT</span>
+        </div>
+      </div>
+      <div class="repo-links">
+        <a class="btn primary" href="https://github.com/sidbhaumik/postingtrail"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View repository</a>
+        <a class="btn" href="https://github.com/sidbhaumik/postingtrail/blob/main/docs/product/demo.mp4">1-minute video</a>
+        <a class="btn" href="https://github.com/sidbhaumik/postingtrail/tree/main/demo">Offline demo</a>
+      </div>
+    </div>
+
+    <ol class="pipeline" aria-label="Investigation stages">
+      <li><span class="n">01</span><b>Ingest</b><p>Auto Loader picks up new, late and corrected files. Every revision is kept.</p></li>
+      <li><span class="n">02</span><b>Match</b><p>Rules compare cleared and posted amounts, and recalculate only the affected purchases.</p></li>
+      <li><span class="n">03</span><b>Trace</b><p>One screen shows the evidence and each decision, including the ones a later file changed.</p></li>
+      <li><span class="n">04</span><b>Draft</b><p>An agent writes an explanation with citations. Two AI judges check each claim.</p></li>
+      <li><span class="n">05</span><b>Review</b><p>An analyst submits the case. A different person has to approve it.</p></li>
+    </ol>
+
+    <div class="project-body">
+      <div>
+        <h3>Did the customer pay twice?</h3>
+        <div class="prose">
+          <p>A $245 purchase clears once, but two postings each show $245. The amounts alone can't say which one belongs. Two days later, a correction withdraws one of them and the purchase matches.</p>
+          <p>PostingTrail keeps both answers, so a reviewer can see why the first decision was reasonable when it was made.</p>
+        </div>
+        <ul class="points" style="margin-top:1.4rem">
+          <li><b>Revisions decide, not arrival order.</b> An old file that turns up late changes nothing.</li>
+          <li><b>Retries are safe.</b> A file is marked processed only after its results are saved.</li>
+          <li><b>Disagreement stops the draft.</b> If the AI judges don't agree, it stays on hold.</li>
+          <li><b>Try it without an account.</b> The offline demo needs only Python. It runs the app's own matching code on saved Databricks results and replays recorded AI runs.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The same purchase, before and after a correction</h3>
+        <a class="shot" href="https://github.com/sidbhaumik/postingtrail/blob/main/docs/product/demo.mp4"><img src="img/postingtrail-timeline.jpg" width="1920" height="1200" loading="lazy" alt="PostingTrail's transaction page for a $245 purchase. The timeline shows an ambiguous link on December 12, then a match on December 14 after one posting was withdrawn. Opens the video."></a>
+        <table class="proof" style="margin-top:1.5rem">
+          <thead><tr><th>Test</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>SQL rules compared with a separate Python engine</td><td><span class="ok">3,000</span> random purchases agree, covering all 15 outcomes</td></tr>
+            <tr><td>One late posting after loading 108,000 purchases</td><td><span class="ok">1</span> purchase recalculated (local Spark)</td></tr>
+            <tr><td>Runs stopped at four different points</td><td>Each recovered with the right history</td></tr>
+            <tr><td>Late and corrected files on Databricks serverless</td><td><span class="ok">5 / 5</span> files processed, and the results matched a full rebuild</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <span class="label">Built with</span>
+      <span class="chip">Python</span><span class="chip">Spark</span><span class="chip">Delta Lake</span><span class="chip">Databricks SQL</span><span class="chip">Model Serving</span><span class="chip">Databricks Apps</span><span class="chip">Lakebase · PostgreSQL</span><span class="chip">JavaScript</span><span class="chip">GitHub Actions</span>
     </div>
   </article>
 
