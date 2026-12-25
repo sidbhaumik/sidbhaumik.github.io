@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostingTrail: one-minute demo</title>
+<meta name="description" content="Watch PostingTrail follow one card payment from an unmatched record to an independent review.">
+<meta property="og:title" content="PostingTrail: one-minute demo">
+<meta property="og:image" content="https://sidbhaumik.github.io/postingtrail/poster.jpg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1a2b;color:#fff;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;padding:28px 20px 56px}
+main{max-width:1080px;margin:auto}
+a{color:#68ead6;text-underline-offset:3px}
+a:focus-visible,video:focus-visible{outline:3px solid #68ead6;outline-offset:3px}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.15;letter-spacing:-.02em;margin:26px 0 8px;text-wrap:balance}
+p{color:#c7d3df;margin:0 0 22px;max-width:68ch}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#102339;border:1px solid #2a4560;border-radius:12px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.links a{border:1px solid #3a5876;border-radius:8px;padding:10px 18px;color:#fff;text-decoration:none;font-weight:600}
+.links a.main{background:#68ead6;border-color:#68ead6;color:#0b1a2b}
+.note{font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+  <a href="../#postingtrail">← Portfolio</a>
+  <h1>Did the customer pay twice?</h1>
+  <p>PostingTrail follows one $245 card payment from an unmatched record to an independent review. One minute, with captions and no sound.</p>
+  <video controls autoplay muted playsinline preload="auto" poster="poster.jpg" aria-label="One-minute PostingTrail walkthrough with on-screen captions">
+    <source src="demo.mp4" type="video/mp4">
+    <a href="demo.mp4">Download the video</a>
+  </video>
+  <div class="links">
+    <a class="main" href="https://github.com/sidbhaumik/postingtrail">View the code</a>
+    <a href="https://github.com/sidbhaumik/postingtrail#try-it-in-one-minute">Run it yourself</a>
+  </div>
+  <p class="note">All data is synthetic. The AI answers are recordings of real runs.</p>
+</main>
+</body>
+</html>
