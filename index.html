@@ -265,16 +265,25 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
       <div>
         <span class="label">Project · Source-to-target mapping</span>
         <h2>Schema Compass</h2>
-        <p class="tagline">Finds the right source table and column for every field of a target data product, with a confidence score, a plain-language recommendation, and the evidence behind it.</p>
+        <p class="tagline">Finds the right source table and column for every field of a target data product, with a confidence score, a plain-language recommendation, and the evidence behind it. Then it turns the approved mappings into a signed-off spec for engineers.</p>
         <div class="meta-row">
-          <span class="chip">Python</span><span class="chip">RAG</span><span class="chip">Claude review</span><span class="chip">Snowflake ↔ Databricks</span><span class="chip">Docker</span><span class="chip">MIT</span>
+          <span class="chip">Python</span><span class="chip">RAG</span><span class="chip">Claude review</span><span class="chip">Snowflake ↔ Databricks</span><span class="chip">dbt export</span><span class="chip">Docker</span><span class="chip">MIT</span>
         </div>
       </div>
       <div class="repo-links">
         <a class="btn primary" href="https://github.com/sidbhaumik/schema-compass-ai"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View repository</a>
+        <a class="btn" href="https://github.com/sidbhaumik/schema-compass-ai#watch-the-walkthrough">6-minute video</a>
         <a class="btn" href="https://github.com/sidbhaumik/schema-compass-ai/tree/main/benchmarks">Benchmark</a>
       </div>
     </div>
+
+    <ol class="pipeline" aria-label="Mapping workflow">
+      <li><span class="n">01</span><b>Import</b><p>Source and target metadata from a file or Unity Catalog, plus the team's documents.</p></li>
+      <li><span class="n">02</span><b>Find</b><p>Ranks the likely sources for one field, a whole table or a list of up to 5,000 columns.</p></li>
+      <li><span class="n">03</span><b>Decide</b><p>Reviewers approve, reject, discuss and assign fields. Changed metadata flags old decisions.</p></li>
+      <li><span class="n">04</span><b>Specify</b><p>Joins, load rules, code translations and data quality rules. An owner signs off each version.</p></li>
+      <li><span class="n">05</span><b>Hand over</b><p>An S2T workbook, draft load SQL, or a dbt project with tests.</p></li>
+    </ol>
 
     <div class="project-body">
       <div>
@@ -287,7 +296,8 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
           <li><b>Explainable.</b> Every answer carries a score, its reasons, and checks to make before use.</li>
           <li><b>Uses team knowledge.</b> Earlier S2T sheets, Slack exports, notes and a glossary confirm or warn against candidates.</li>
           <li><b>Learns from reviewers.</b> Approved mappings rank first next time; rejected ones are suppressed.</li>
-          <li><b>Metadata only.</b> It never reads data rows.</li>
+          <li><b>Built for teams.</b> Viewer, reviewer and owner roles, an activity log, Slack and Teams updates, and project backup and restore.</li>
+          <li><b>Metadata only.</b> It never reads data rows. Optional checks run the quality rules in Databricks and bring back only counts.</li>
         </ul>
       </div>
       <div>
@@ -311,7 +321,7 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
 
         <div class="bench">
           <h3 style="margin-bottom:.25rem">Accuracy on an independent benchmark</h3>
-          <p class="note-sm" style="margin-top:0">Synthea patient data mapped onto 16 OMOP tables by outside experts; held-out tables only.</p>
+          <p class="note-sm" style="margin-top:0">Synthea patient data mapped onto 16 OMOP tables by outside experts; held-out tables only. It's a shortlisting assistant, not autopilot, so people make the final call.</p>
           <div class="bench-legend"><span><i style="background:var(--compass)"></i>Right column ranked first</span><span><i style="background:var(--compass);opacity:.35"></i>In the top 5</span></div>
           <div class="bench-row">
             <span class="what">Names and types only</span>
@@ -336,7 +346,7 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
 
     <div class="stack">
       <span class="label">Built with</span>
-      <span class="chip">Python 3.11+</span><span class="chip">Hybrid semantic + keyword search</span><span class="chip">Anthropic Claude</span><span class="chip">JavaScript web app</span><span class="chip">Docker (amd64 + arm64)</span>
+      <span class="chip">Python 3.11+</span><span class="chip">Hybrid semantic + keyword search</span><span class="chip">Anthropic Claude</span><span class="chip">JavaScript web app</span><span class="chip">Databricks Apps</span><span class="chip">Docker (amd64 + arm64)</span>
     </div>
   </article>
 
