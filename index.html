@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Siddhartha Bhaumik: data engineering portfolio featuring Schema Compass, lakefreight, Parity, SafeToSwitch and PostingTrail.">
 <title>Siddhartha Bhaumik</title>
+<link rel="canonical" href="https://sidbhaumik.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sidbhaumik.github.io/">
+<meta property="og:title" content="Siddhartha Bhaumik: data engineering portfolio">
+<meta property="og:description" content="Open-source tools that prove data is right, from source mapping to table cutover. By a senior data engineering leader.">
+<meta property="og:image" content="https://sidbhaumik.github.io/img/share-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Siddhartha Bhaumik, senior data engineering leader. I build tools that prove data is right.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -82,6 +94,7 @@ code, .mono { font-family: var(--mono); font-size: .88em; }
 .intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem; padding-block: 4.5rem 3.5rem; align-items: end; }
 .intro h1 { font-size: clamp(2.6rem, 6.5vw, 4.6rem); font-weight: 800; letter-spacing: -.03em; }
 .intro h1 span { display: block; color: var(--muted); font-weight: 500; font-size: .42em; letter-spacing: -.01em; margin-top: .9rem; line-height: 1.3; }
+.portrait { display: block; width: 112px; height: 112px; border-radius: 50%; margin-bottom: 1.5rem; }
 .intro .lede { font-size: 1.12rem; max-width: 34ch; }
 .intro .lede strong { font-weight: 600; }
 .facts { display: grid; gap: .9rem; margin-top: 1.5rem; }
@@ -198,6 +211,7 @@ ul.points b { font-weight: 600; }
 .mini-facts dt { font: 700 1.35rem var(--display); color: var(--sig); font-variant-numeric: tabular-nums; }
 .mini-facts dd { margin: 0; font-size: .88rem; color: var(--muted); }
 footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
+footer .disclaimer { flex-basis: 100%; }
 
 @media (max-width: 860px) {
   .intro { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 3rem 2rem; }
@@ -244,17 +258,21 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
       <a href="#resources">Free checklist</a>
       <a href="#other-work">Other work</a>
       <a href="https://github.com/sidbhaumik">GitHub</a>
+      <a href="https://www.linkedin.com/in/siddbhaumik/">LinkedIn</a>
     </nav>
   </header>
 
   <section class="intro">
+    <div>
+    <img class="portrait" src="img/siddhartha-bhaumik.jpg" width="320" height="320" alt="Portrait of Siddhartha Bhaumik">
     <h1>Siddhartha Bhaumik<span>Senior data engineering leader. 17+ years building enterprise data platforms in financial services.</span></h1>
+    </div>
     <div>
       <p class="lede">I build tools that prove data is right: <strong>where each field comes from</strong>, <strong>that every row arrived intact</strong>, <strong>that rewritten code returns the same rows</strong>, <strong>that a rebuilt table is safe to switch to</strong>, and <strong>why a decision changed</strong>.</p>
       <div class="facts">
         <div class="fact"><span class="label">Platforms</span><span>Snowflake, Databricks, AWS</span></div>
         <div class="fact"><span class="label">Focus</span><span>Data trust, migrations, lakehouse formats</span></div>
-        <div class="fact"><span class="label">Elsewhere</span><span><a href="https://github.com/sidbhaumik">github.com/sidbhaumik</a> · <a href="https://sidbhaumik.github.io/sidb_datascience_projects.github.io/">data science projects</a></span></div>
+        <div class="fact"><span class="label">Elsewhere</span><span><a href="https://www.linkedin.com/in/siddbhaumik/">LinkedIn</a> · <a href="https://github.com/sidbhaumik">GitHub</a></span></div>
       </div>
     </div>
   </section>
@@ -655,7 +673,8 @@ footer { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--li
 
   <footer>
     <span>Siddhartha Bhaumik · Riverwoods, IL</span>
-    <a href="https://github.com/sidbhaumik">github.com/sidbhaumik</a>
+    <span><a href="https://www.linkedin.com/in/siddbhaumik/">LinkedIn</a> · <a href="https://github.com/sidbhaumik">GitHub</a></span>
+    <p class="disclaimer">Personal projects; views are my own and not my employer's.</p>
   </footer>
 </div>
 </body>
