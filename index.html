@@ -101,6 +101,10 @@ code, .mono { font-family: var(--mono); font-size: .88em; }
 .fact { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; font-size: .95rem; border-top: 1px solid var(--line); padding-top: .7rem; }
 .fact .label { padding-top: .3rem; }
 
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 1rem 3rem; border-top: 1px solid var(--line); padding-block: 2rem 1rem; }
+.about h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.01em; }
+@media (max-width: 600px) { .about { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Project bands ---------- */
 .project { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-top: 2.5rem; overflow: hidden; }
 .project-head { padding: 2.25rem 2.25rem 1.75rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: start; border-top: 6px solid var(--sig); }
@@ -274,6 +278,14 @@ footer .disclaimer { flex-basis: 100%; }
         <div class="fact"><span class="label">Focus</span><span>Data trust, migrations, lakehouse formats</span></div>
         <div class="fact"><span class="label">Elsewhere</span><span><a href="https://www.linkedin.com/in/siddbhaumik/">LinkedIn</a> · <a href="https://github.com/sidbhaumik">GitHub</a></span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About</h2>
+    <div class="prose">
+      <p>I'm an engineering manager and data platform architect in financial services, currently leading post-merger data integration at a large U.S. bank. The open-source tools below are my own work, built outside my job.</p>
+      <p>I have an MS in Data Science from Bellevue University.</p>
     </div>
   </section>
 
